@@ -1,0 +1,121 @@
+/*
+ * Codex Control Chart.
+ * Root fills options.element edge to edge (Policy 1180.2.5); content padding is applied inside
+ * the drawing (settings: Content padding), never on the host element. Below the minimum drawing
+ * size the drawing is scaled down to fit (fix round 8): the visual never produces a scrollbar.
+ */
+
+.cc-root {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.cc-svg {
+    display: block;
+    overflow: visible;
+    font-family: inherit;
+    user-select: none;
+    outline: none;
+}
+
+.cc-svg:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+.cc-setup-frame {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.cc-setup-frame > .cc-title-dom {
+    flex: none;
+}
+
+.cc-setup {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    justify-content: center;
+}
+
+.cc-setup-title {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cc-setup-body {
+    font-size: 12px;
+    line-height: 1.45;
+    max-width: 48ch;
+    overflow-wrap: anywhere;
+}
+
+/* Fix round 10, item 4: the short setup form on one line, shortened with an ellipsis. */
+.cc-setup-body.cc-setup-one {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cc-title-dom {
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cc-overlay {
+    cursor: crosshair;
+}
+
+.cc-notice-more {
+    cursor: default;
+    outline: none;
+    text-decoration: underline dotted;
+}
+
+.cc-notice-more:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Screen-reader only: the keyboard cursor's announcements, and the full setup instruction. */
+.cc-live,
+.cc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.cc-has-selection .cc-series,
+.cc-has-selection .cc-signals,
+.cc-has-selection .cc-mr {
+    opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cc-root * { transition: none !important; animation: none !important; }
+}

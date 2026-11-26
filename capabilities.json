@@ -1,0 +1,607 @@
+{
+  "dataRoles": [
+    {
+      "name": "axis",
+      "displayName": "Axis",
+      "displayNameKey": "Role_Axis",
+      "kind": "Grouping",
+      "description": "Date or ordered period, one point per row in time order (e.g. Date[Week start])",
+      "descriptionKey": "Role_Axis_Desc"
+    },
+    {
+      "name": "values",
+      "displayName": "Values",
+      "displayNameKey": "Role_Values",
+      "kind": "Measure",
+      "description": "The measure charted, one value per point (e.g. Releases per week)",
+      "descriptionKey": "Role_Values_Desc"
+    },
+    {
+      "name": "phase",
+      "displayName": "Phase",
+      "displayNameKey": "Role_Phase",
+      "kind": "Measure",
+      "description": "Optional text naming each point's phase; a new phase starts where it changes (e.g. Date[Phase] as First)",
+      "descriptionKey": "Role_Phase_Desc"
+    },
+    {
+      "name": "tooltips",
+      "displayName": "Tooltips",
+      "displayNameKey": "Role_Tooltips",
+      "kind": "Measure",
+      "description": "Extra fields shown in the hover tooltip",
+      "descriptionKey": "Role_Tooltips_Desc"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "axis": {
+            "max": 1
+          },
+          "values": {
+            "max": 1
+          },
+          "phase": {
+            "max": 1
+          }
+        }
+      ],
+      "categorical": {
+        "categories": {
+          "for": {
+            "in": "axis"
+          },
+          "dataReductionAlgorithm": {
+            "top": {
+              "count": 30000
+            }
+          }
+        },
+        "values": {
+          "select": [
+            {
+              "for": {
+                "in": "values"
+              }
+            },
+            {
+              "for": {
+                "in": "phase"
+              }
+            },
+            {
+              "for": {
+                "in": "tooltips"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "objects": {
+    "general": {
+      "properties": {
+        "formatString": {
+          "type": {
+            "formatting": {
+              "formatString": true
+            }
+          }
+        }
+      }
+    },
+    "chart": {
+      "displayName": "Control chart",
+      "displayNameKey": "Chart_Card",
+      "properties": {
+        "style": {
+          "displayName": "Style",
+          "displayNameKey": "Chart_Style",
+          "type": {
+            "enumeration": [
+              {
+                "displayName": "Baseline held",
+                "displayNameKey": "Style_Held",
+                "value": "held"
+              },
+              {
+                "displayName": "Stepped phase bands",
+                "displayNameKey": "Style_Phases",
+                "value": "phases"
+              },
+              {
+                "displayName": "Individuals and moving range",
+                "displayNameKey": "Style_Imr",
+                "value": "imr"
+              }
+            ]
+          }
+        },
+        "baselinePhase": {
+          "displayName": "Baseline phase (blank = first phase)",
+          "displayNameKey": "Chart_BaselinePhase",
+          "type": {
+            "text": true
+          }
+        },
+        "baselinePoints": {
+          "displayName": "Baseline points without a Phase field",
+          "displayNameKey": "Chart_BaselinePoints",
+          "type": {
+            "numeric": true
+          }
+        },
+        "firmPoints": {
+          "displayName": "Values for firm limits",
+          "displayNameKey": "Chart_FirmPoints",
+          "type": {
+            "numeric": true
+          }
+        },
+        "lowerFloor": {
+          "displayName": "Floor the lower limit at zero",
+          "displayNameKey": "Chart_LowerFloor",
+          "type": {
+            "enumeration": [
+              {
+                "displayName": "Auto (when no value is negative)",
+                "displayNameKey": "Floor_Auto",
+                "value": "auto"
+              },
+              {
+                "displayName": "Always",
+                "displayNameKey": "Floor_On",
+                "value": "on"
+              },
+              {
+                "displayName": "Never",
+                "displayNameKey": "Floor_Off",
+                "value": "off"
+              }
+            ]
+          }
+        },
+        "sigma": {
+          "displayName": "Sigma multiplier",
+          "displayNameKey": "Chart_Sigma",
+          "description": "Limits at mean ± this many sigma (3 is the convention)",
+          "descriptionKey": "Chart_Sigma_Desc",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "signals": {
+      "displayName": "Signals",
+      "displayNameKey": "Signals_Card",
+      "properties": {
+        "signalColor": {
+          "displayName": "Signal colour",
+          "displayNameKey": "Signals_Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "ruleRun": {
+          "displayName": "Flag a run on one side of the mean",
+          "displayNameKey": "Signals_RuleRun",
+          "type": {
+            "bool": true
+          }
+        },
+        "runLength": {
+          "displayName": "Run length",
+          "displayNameKey": "Signals_RunLength",
+          "type": {
+            "numeric": true
+          }
+        },
+        "ruleTwoOfThree": {
+          "displayName": "Flag 2 of 3 beyond 2σ",
+          "displayNameKey": "Signals_RuleTwoOfThree",
+          "type": {
+            "bool": true
+          }
+        },
+        "ruleFourOfFive": {
+          "displayName": "Flag 4 of 5 beyond 1σ",
+          "displayNameKey": "Signals_RuleFourOfFive",
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    },
+    "lines": {
+      "displayName": "Lines",
+      "displayNameKey": "Lines_Card",
+      "properties": {
+        "seriesColor": {
+          "displayName": "Series colour",
+          "displayNameKey": "Lines_SeriesColor",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "lineWidth": {
+          "displayName": "Line width",
+          "displayNameKey": "Lines_LineWidth",
+          "type": {
+            "numeric": true
+          }
+        },
+        "showPoints": {
+          "displayName": "Point markers",
+          "displayNameKey": "Lines_ShowPoints",
+          "type": {
+            "bool": true
+          }
+        },
+        "limitColor": {
+          "displayName": "Limit line colour",
+          "displayNameKey": "Lines_LimitColor",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "centreColor": {
+          "displayName": "Mean line colour",
+          "displayNameKey": "Lines_CentreColor",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "bandColor": {
+          "displayName": "Phase band colour",
+          "displayNameKey": "Lines_BandColor",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "showLimitLabels": {
+          "displayName": "Limit values",
+          "displayNameKey": "Lines_ShowLimitLabels",
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    },
+    "dataLabels": {
+      "displayName": "Data labels",
+      "displayNameKey": "DataLabels_Card",
+      "properties": {
+        "show": {
+          "displayName": "Data labels",
+          "displayNameKey": "DataLabels_Show",
+          "type": {
+            "bool": true
+          }
+        },
+        "density": {
+          "displayName": "Label density",
+          "displayNameKey": "DataLabels_Density",
+          "description": "How many values get a label, 0 to 100%. At 0% only flagged points are labelled; at 100% every point that has room. Flagged points are labelled first, and a label never covers another label, a line or a marker.",
+          "descriptionKey": "DataLabels_Density_Desc",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "axes": {
+      "displayName": "Axes",
+      "displayNameKey": "Axes_Card",
+      "properties": {
+        "showX": {
+          "displayName": "Date labels",
+          "displayNameKey": "Axes_ShowX",
+          "type": {
+            "bool": true
+          }
+        },
+        "showY": {
+          "displayName": "Value axis",
+          "displayNameKey": "Axes_ShowY",
+          "type": {
+            "bool": true
+          }
+        },
+        "axisFontSize": {
+          "displayName": "Font size",
+          "displayNameKey": "Axes_FontSize",
+          "type": {
+            "numeric": true
+          }
+        },
+        "fallbackDecimals": {
+          "displayName": "Fallback value decimals",
+          "displayNameKey": "Axes_FallbackDecimals",
+          "description": "Used for chart values only when Power BI supplies no number format. Limits can show extra digits when needed.",
+          "descriptionKey": "Axes_FallbackDecimals_Desc",
+          "type": {
+            "enumeration": [
+              { "displayName": "Automatic", "value": "auto" },
+              { "displayName": "0", "value": "0" },
+              { "displayName": "1", "value": "1" },
+              { "displayName": "2", "value": "2" },
+              { "displayName": "3", "value": "3" },
+              { "displayName": "4", "value": "4" },
+              { "displayName": "5", "value": "5" },
+              { "displayName": "6", "value": "6" }
+            ]
+          }
+        },
+        "axisColor": {
+          "displayName": "Label colour",
+          "displayNameKey": "Axes_Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "codexTheme": {
+      "displayName": "Nexus Codex Theme",
+      "properties": {
+        "mode": {
+          "displayName": "Mode",
+          "type": {
+            "enumeration": [
+              {
+                "displayName": "Automatic",
+                "value": "auto"
+              },
+              {
+                "displayName": "Dark",
+                "value": "dark"
+              },
+              {
+                "displayName": "Light",
+                "value": "light"
+              },
+              {
+                "displayName": "Neon",
+                "value": "neon"
+              }
+            ]
+          },
+          "description": "Automatic follows your Background colour; Dark and Light force the Codex look. 'neon' is retired and reads as Dark + Neon Glow."
+        },
+        "surfaceTransparency": {
+          "displayName": "Surface Transparency",
+          "type": {
+            "numeric": true
+          }
+        },
+        "neon": {
+          "displayName": "Neon Glow",
+          "type": {
+            "bool": true
+          }
+        },
+        "neonColor": {
+          "displayName": "Flare Colour",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "neonScope": {
+          "displayName": "Neon Applies To",
+          "type": {
+            "enumeration": [
+              {
+                "displayName": "Flare colour only",
+                "value": "flare"
+              },
+              {
+                "displayName": "All selected colours",
+                "value": "all"
+              }
+            ]
+          }
+        },
+        "glowStrength": {
+          "displayName": "Glow Strength",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "background": {
+      "displayName": "Background",
+      "properties": {
+        "show": {
+          "displayName": "Show background",
+          "displayNameKey": "Background_Show",
+          "type": {
+            "bool": true
+          }
+        },
+        "backgroundColor": {
+          "displayName": "Background Colour",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "transparency": {
+          "displayName": "Transparency",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "titleSettings": {
+      "displayName": "Visual Title",
+      "properties": {
+        "showTitle": {
+          "displayName": "Show Title",
+          "type": {
+            "bool": true
+          }
+        },
+        "titleText": {
+          "displayName": "Title Text",
+          "type": {
+            "text": true
+          }
+        },
+        "titleFontFamily": {
+          "displayName": "Font Family",
+          "type": {
+            "formatting": {
+              "fontFamily": true
+            }
+          }
+        },
+        "titleFontSize": {
+          "displayName": "Font Size",
+          "type": {
+            "formatting": {
+              "fontSize": true
+            }
+          }
+        },
+        "titleBold": {
+          "displayName": "Bold",
+          "type": {
+            "bool": true
+          }
+        },
+        "titleItalic": {
+          "displayName": "Italic",
+          "type": {
+            "bool": true
+          }
+        },
+        "titleUnderline": {
+          "displayName": "Underline",
+          "type": {
+            "bool": true
+          }
+        },
+        "titleAlign": {
+          "displayName": "Alignment",
+          "type": {
+            "formatting": {
+              "alignment": true
+            }
+          }
+        },
+        "titleColor": {
+          "displayName": "Font Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "contentPadding": {
+      "displayName": "Content padding",
+      "displayNameKey": "ContentPadding_Card",
+      "properties": {
+        "top": {
+          "displayName": "Top",
+          "displayNameKey": "ContentPadding_Top",
+          "description": "Space between the visual's edge and its content (top side, px, 0 to 64)",
+          "type": {
+            "numeric": true
+          }
+        },
+        "right": {
+          "displayName": "Right",
+          "displayNameKey": "ContentPadding_Right",
+          "description": "Space between the visual's edge and its content (right side, px, 0 to 64)",
+          "type": {
+            "numeric": true
+          }
+        },
+        "bottom": {
+          "displayName": "Bottom",
+          "displayNameKey": "ContentPadding_Bottom",
+          "description": "Space between the visual's edge and its content (bottom side, px, 0 to 64)",
+          "type": {
+            "numeric": true
+          }
+        },
+        "left": {
+          "displayName": "Left",
+          "displayNameKey": "ContentPadding_Left",
+          "description": "Space between the visual's edge and its content (left side, px, 0 to 64)",
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "licence": {
+      "displayName": "Licence",
+      "properties": {
+        "key": {
+          "displayName": "Suite key",
+          "type": {
+            "text": true
+          }
+        }
+      }
+    }
+  },
+  "supportsHighlight": false,
+  "supportsKeyboardFocus": true,
+  "supportsLandingPage": true,
+  "supportsEmptyDataView": true,
+  "supportsMultiVisualSelection": true,
+  "tooltips": {
+    "supportedTypes": {
+      "default": true,
+      "canvas": true
+    },
+    "roles": [
+      "tooltips"
+    ]
+  },
+  "privileges": [],
+  "suppressDefaultTitle": true
+}
